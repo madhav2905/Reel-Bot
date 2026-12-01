@@ -9,4 +9,5 @@ __pycache__/
 .DS_Store
 */.DS_Store
 downloads/
+tests/
 requirements-full.txt.bak
