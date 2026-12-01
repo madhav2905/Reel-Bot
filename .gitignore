@@ -1,0 +1,12 @@
+venv/
+.venv/
+.env
+__pycache__/
+.pyc
+*.pyc
+*.py[cod]
+*$py.class
+.DS_Store
+*/.DS_Store
+downloads/
+requirements-full.txt.bak

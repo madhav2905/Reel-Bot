@@ -1,0 +1,11 @@
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic-settings==2.16.2
+SQLAlchemy[asyncio]==2.1.7
+asyncpg==0.32.0
+google-genai==2.34.0
+python-telegram-bot==22.8
+openai-whisper==20250625
+yt-dlp==2026.10.26
+tenacity==9.1.4
+httpx==0.28.1
