@@ -56,18 +56,14 @@ def extract_hashtags(text: str) -> list[str]:
             tags.append(tag)
     return tags
 
-
 class ExtractionError(Exception):
     """Base error for reel extraction failures."""
-
 
 class ReelUnavailableError(ExtractionError):
     """Permanent: private, deleted, login-required. Do not retry."""
 
-
 class TransientExtractionError(ExtractionError):
     """Temporary: network or server hiccup. Safe to retry."""
-
 
 def _to_int(value) -> int:
     try:
@@ -91,7 +87,7 @@ _TRANSIENT_MARKERS = (
     "network is unreachable",
     "http error 429",
     "http error 5",
-    "too many requests",
+    "too many requests"
 )
 
 _UNAVAILABLE_MARKERS = (
@@ -101,7 +97,7 @@ _UNAVAILABLE_MARKERS = (
     "not available",
     "unavailable",
     "does not exist",
-    "has been removed",
+    "has been removed"
 )
 
 def _classify_error(exc: Exception) -> ExtractionError:
@@ -154,7 +150,6 @@ class ReelExtractor:
 
     def _with_retry(self, func, *args):
         """Run func, classify failures, retry only transient ones (3 attempts)."""
-
         def attempt():
             try:
                 return func(*args)
@@ -170,7 +165,7 @@ class ReelExtractor:
             before_sleep=lambda rs: logger.warning(
                 "Transient error, retrying (attempt %d failed)", rs.attempt_number
             ),
-            reraise=True,
+            reraise=True
         )
         return retrying(attempt)
 
@@ -208,10 +203,7 @@ class ReelExtractor:
             raise
 
         data = self._build_reel_data(shortcode, clean_url, info)
-        logger.info(
-            "Metadata fetched: shortcode=%s uploader=%s duration=%.0fs hashtags=%d",
-            shortcode, data.uploader, data.duration, len(data.hashtags),
-        )
+        logger.info("Metadata fetched: shortcode=%s uploader=%s duration=%.0fs hashtags=%d", shortcode, data.uploader, data.duration, len(data.hashtags))
         return data
 
     def _remove_partials(self, base: str) -> None:
@@ -231,9 +223,9 @@ class ReelExtractor:
                 {
                     "key": "FFmpegExtractAudio",
                     "preferredcodec": "mp3",
-                    "preferredquality": "128",
+                    "preferredquality": "128"
                 }
-            ],
+            ]
         })
 
         try:
@@ -256,10 +248,7 @@ class ReelExtractor:
             )
             logger.info("Audio downloaded: %s", data.audio_path)
         except Exception as e:
-            logger.warning(
-                "Audio download failed for %s, continuing without audio: %s",
-                data.shortcode, str(e.__cause__ or e)[:300],
-            )
+            logger.warning("Audio download failed for %s, continuing without audio: %s", data.shortcode, str(e.__cause__ or e)[:300])
         return data
 
     async def extract(self, url: str) -> ReelData:
