@@ -30,7 +30,7 @@ class WhisperTranscriber:
     def __init__(self):
         self._model = None
         self._model_name = settings.WHISPER_MODEL
-        self._lock = threading.Lock()  # One transcription at a time
+        self._lock = threading.Lock()
         logger.info("WhisperTranscriber initialized (model=%s)", self._model_name)
 
     def _load_model(self):
@@ -74,7 +74,7 @@ class WhisperTranscriber:
             {
                 "start": round(seg["start"], 2),
                 "end": round(seg["end"], 2),
-                "text": seg["text"].strip(),
+                "text": seg["text"].strip()
             }
             for seg in result.get("segments", [])
         ]
@@ -83,10 +83,7 @@ class WhisperTranscriber:
         language = result.get("language") or "unknown"
         duration = segments[-1]["end"] if segments else 0.0
 
-        logger.info(
-            "Transcription done: language=%s chars=%d segments=%d duration=%.0fs",
-            language, len(text), len(segments), duration,
-        )
+        logger.info("Transcription done: language=%s chars=%d segments=%d duration=%.0fs", language, len(text), len(segments), duration)
 
         return TranscriptResult(
             text=text,

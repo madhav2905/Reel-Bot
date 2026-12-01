@@ -120,8 +120,7 @@ class ReelPipeline:
             return await self._extractor.extract(url)
         except ReelUnavailableError as e:
             raise PipelineError(
-                "I couldn't access that reel. It may be private, deleted or restricted.",
-                kind="unavailable",
+                "I couldn't access that reel. It may be private, deleted or restricted.", kind="unavailable"
             ) from e
         except TransientExtractionError as e:
             raise PipelineError(

@@ -24,11 +24,11 @@ class ReelRecord(Base):
     caption: Mapped[str] = mapped_column(Text, default="")
     hashtags: Mapped[list[str]] = mapped_column(JSONB, default=list)
 
-    # From Whisper
+    # From whisper
     transcript: Mapped[str] = mapped_column(Text, default="")
     transcript_language: Mapped[str] = mapped_column(String(16), default="unknown")
 
-    # From Gemini (AnalysisResult)
+    # From gemini (AnalysisResult)
     title: Mapped[str] = mapped_column(String(200))
     summary: Mapped[str] = mapped_column(Text)
     detailed_summary: Mapped[str] = mapped_column(Text)

@@ -57,7 +57,6 @@ def _plain(text: str) -> str:
     """HTML message -> plain text (used only if Telegram rejects the HTML)."""
     return html.unescape(re.sub(r"<[^>]+>", "", text))
 
-
 async def _edit(status: Message, text: str) -> None:
     """Edit the 'working' message into the result, falling back to plain text."""
     try:
@@ -65,7 +64,6 @@ async def _edit(status: Message, text: str) -> None:
     except BadRequest as e:
         logger.warning("Telegram rejected HTML (%s); sending plain text", e)
         await status.edit_text(_plain(text), link_preview_options=NO_PREVIEW)
-
 
 async def _reply(message: Message, text: str) -> None:
     try:
@@ -81,7 +79,6 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
     urls = extract_reel_urls(message.text)
     if not urls:
-        # In groups, stay quiet unless a reel link was sent.
         if message.chat.type == ChatType.PRIVATE:
             await message.reply_text(NO_LINK_TEXT, link_preview_options=NO_PREVIEW)
         return
@@ -107,7 +104,6 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Last-resort logger for errors raised inside handlers."""
     logger.error("Unhandled error in bot", exc_info=context.error)
-
 
 def setup_handlers(application: Application) -> None:
     application.add_handler(CommandHandler("start", start_command))

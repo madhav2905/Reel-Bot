@@ -49,7 +49,7 @@ def build_context(reel: ReelData, transcript: TranscriptResult) -> str:
     meta = [
         "=== REEL METADATA ===",
         f"Creator: {reel.uploader or 'Unknown'}",
-        f"Platform: {reel.platform}",
+        f"Platform: {reel.platform}"
     ]
     if reel.duration:
         meta.append(f"Duration: {reel.duration:.0f}s")
@@ -68,8 +68,5 @@ def build_context(reel: ReelData, transcript: TranscriptResult) -> str:
         )
 
     context = "\n\n".join(sections)
-    logger.info(
-        "Context built: chars=%d has_caption=%s has_transcript=%s hashtags=%d",
-        len(context), bool(caption), _has_usable_transcript(transcript), len(reel.hashtags),
-    )
+    logger.info("Context built: chars=%d has_caption=%s has_transcript=%s hashtags=%d", len(context), bool(caption), _has_usable_transcript(transcript), len(reel.hashtags))
     return context

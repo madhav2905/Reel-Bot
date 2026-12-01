@@ -1,11 +1,12 @@
-import os
-import re
-import yt_dlp
 import asyncio
 import glob
+import os
+import re
 import uuid
 from dataclasses import dataclass, field
 from typing import Optional
+
+import yt_dlp
 from tenacity import Retrying, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from utils.config import get_settings
@@ -162,9 +163,7 @@ class ReelExtractor:
             retry=retry_if_exception_type(TransientExtractionError),
             stop=stop_after_attempt(3),
             wait=wait_exponential(multiplier=1, min=1, max=8),
-            before_sleep=lambda rs: logger.warning(
-                "Transient error, retrying (attempt %d failed)", rs.attempt_number
-            ),
+            before_sleep=lambda rs: logger.warning("Transient error, retrying (attempt %d failed)", rs.attempt_number),
             reraise=True
         )
         return retrying(attempt)
@@ -196,10 +195,7 @@ class ReelExtractor:
         try:
             info = self._with_retry(self._fetch_info, clean_url)
         except ExtractionError as e:
-            logger.error(
-                "Metadata fetch failed for %s (%s): %s",
-                shortcode, type(e).__name__, str(e.__cause__)[:300],
-            )
+            logger.error("Metadata fetch failed for %s (%s): %s", shortcode, type(e).__name__, str(e.__cause__)[:300])
             raise
 
         data = self._build_reel_data(shortcode, clean_url, info)
@@ -243,9 +239,7 @@ class ReelExtractor:
     def _extract_sync(self, url: str) -> ReelData:
         data = self.get_metadata(url)
         try:
-            data.audio_path = self._with_retry(
-                self._download_audio, data.url, data.shortcode
-            )
+            data.audio_path = self._with_retry(self._download_audio, data.url, data.shortcode)
             logger.info("Audio downloaded: %s", data.audio_path)
         except Exception as e:
             logger.warning("Audio download failed for %s, continuing without audio: %s", data.shortcode, str(e.__cause__ or e)[:300])

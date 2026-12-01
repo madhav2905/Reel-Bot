@@ -25,7 +25,6 @@ Field guidance:
 - action_items: 2-4 practical steps a viewer could take. Use an empty list if the reel suggests none.
 """
 
-
 def build_user_prompt(context: str) -> str:
     """Wrap the merged reel context in delimiters for the model."""
     safe_context = context.replace("</reel_content>", "")

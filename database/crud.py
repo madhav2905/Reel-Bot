@@ -77,5 +77,5 @@ def record_to_analysis(record: ReelRecord) -> AnalysisResult:
         tools_mentioned=record.tools_mentioned,
         category=record.category,
         keywords=record.keywords,
-        action_items=record.action_items,
+        action_items=record.action_items
     )
