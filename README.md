@@ -77,7 +77,7 @@ An end-to-end AI pipeline and Telegram bot that extracts audio from Instagram Re
 
 ---
 
-## Tech stack
+## Tech Stack
 
 | Layer | Technology |
 |------|------------|
