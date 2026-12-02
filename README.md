@@ -65,7 +65,7 @@ An end-to-end AI pipeline and Telegram bot that extracts audio from Instagram Re
 
 ## Design
 
-- **One shared pipeline:** The bot and the API both call the same `ReelPipeline` (created once via `get_pipeline()`), so Whisper and the Gemini client are loaded a single time and behave identically in both.
+- **One shared pipeline:** The bot and the API both call the same `ReelPipeline`, so Whisper and the Gemini client are loaded a single time and behave identically in both.
 - **A single cache table:** `reel_records` is keyed by reel shortcode and exists only for caching. There is no per-user history or tracking, by design.
 - **Concurrency-safe inserts:** Saves use a savepoint plus `IntegrityError` handling, so two simultaneous requests for the same new reel don't fail or lose work.
 - **Failures don't lose results** A cache-read failure counts as a miss, and a save failure still returns the analysis to the user.
@@ -178,7 +178,7 @@ Response:
 ### Prerequisites
 - Python 3.12+
 - PostgreSQL 15+ running locally
-- `ffmpeg` installed (`brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Ubuntu/Debian)
+- `ffmpeg` installed 
 
 ### Installation
 
